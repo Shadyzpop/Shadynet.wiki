@@ -1,4 +1,4 @@
-> There is various of methods inside to the project, each method has its own use, will try to point them out
+> There is various of methods inside the project, each method has its own use, will try to point them out
 
 note: through out the wiki we will be using these namespaces
 <pre>
