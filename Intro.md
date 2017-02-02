@@ -17,3 +17,4 @@ Going into making something with it we need to reference the namespaces of the p
 
 Each of these namespaces contain their own Classes and Methods.
 
+Some usage examples can be found [here](https://github.com/Shadyzpop/Shadynet/wiki/Examples)
