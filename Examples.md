@@ -1,14 +1,14 @@
 > There is various of methods inside the project, each method has its own use, will try to point them out
 
 note: through out the wiki we will be using these namespaces
-<pre>
+```csharp
 using Shadynet;
 using Shadynet.Http;
 using Shadynet.Threading;
 using Shadynet.Other;
 using Shadynet.Proxy;
-</pre>
-if you are on C#.
+```
+
 ***
 
 # HttpRequest & HttpResponse
@@ -16,7 +16,7 @@ if you are on C#.
 ## Get requests:
 Without query.
 Normal:
-<pre>
+```csharp
 using (var request = new HttpRequest("google.com"))
 {
     request.UserAgent = HttpHelper.ChromeUserAgent();
@@ -27,9 +27,9 @@ using (var request = new HttpRequest("google.com"))
     // Converts the http page source to string.
     string content = response.ToString();
 }
-</pre>
+```
 Async:
-<pre>
+```csharp
 using (var request = new HttpRequest("google.com"))
 {
     request.UserAgent = HttpHelper.ChromeUserAgent();
@@ -40,13 +40,13 @@ using (var request = new HttpRequest("google.com"))
     // Converts the http page source to string.
     string content = response.ToString();
 }
-</pre>
+```
 
 ***
 
 With query.
 Normal:
-<pre>
+```csharp
 using (var request = new HttpRequest("google.com"))
 {
     var urlParams = new RequestParams();
@@ -66,9 +66,9 @@ using (var request = new HttpRequest("google.com"))
    
    // after each request the parameters reset so if were to make another request here the parameter used above in the "content" wont be in here anymore.
 }
-</pre>
+```
 Async, it will be the same as above but with await parameter:
-<pre>
+```csharp
 using (var request = new HttpRequest("google.com"))
 {
     var urlParams = new RequestParams();
@@ -78,11 +78,11 @@ using (var request = new HttpRequest("google.com"))
     
     string content = await request.GetAsync("google.com", urlParams).ToString();
 }
-</pre>
+```
 
 ## Post
 Normal:
-<pre>
+```csharp
 using (var request = new HttpRequest("www.site.com"))
 {
     var reqParams = new RequestParams();
@@ -100,9 +100,9 @@ using (var request = new HttpRequest("www.site.com"))
     
     // the same applies to post request, the parameters reset after each request.
 }
-</pre>
+```
 Async:
-<pre>
+```csharp
 using (var request = new HttpRequest("www.site.com"))
 {
     var reqParams = new RequestParams();
@@ -112,11 +112,11 @@ using (var request = new HttpRequest("www.site.com"))
   
     var content = await request.PostAsync("/", reqParams);
 }
-</pre>
+```
 ***
 ### Sending Multipart/Form data with Post:
 Normal:
-<pre>
+```csharp
 using (var request = new HttpRequest("www.microsoft.com"))
 {
     var multipartContent = new MultipartContent()
@@ -133,9 +133,9 @@ using (var request = new HttpRequest("www.microsoft.com"))
  
     request.Post("/", multipartContent).None();
 }
-</pre>
+```
 Async:
-<pre>
+```csharp
 using (var request = new HttpRequest("www.microsoft.com"))
 {
     var multipartContent = new MultipartContent()
@@ -146,12 +146,12 @@ using (var request = new HttpRequest("www.microsoft.com"))
     };
     await request.PostAsync("/", multipartContent).None();
 }
-</pre>
+```
 
 ## Connections
 ### KeepAlive
 Normal:
-<pre>
+```csharp
 using (var request = new HttpRequest("site.com"))
 {
     request.KeepAlive = true; // its true by default.
@@ -169,9 +169,9 @@ using (var request = new HttpRequest("site.com"))
     res = request.Get("/rss/posts");
     Console.WriteLine("Connection3: " + res.ConnectionTime + "ms");
 }
-</pre>
+```
 Async:
-<pre>
+```csharp
 using (var request = new HttpRequest("site.com"))
 {
     request.KeepAlive = true; // its true by default.
@@ -189,10 +189,10 @@ using (var request = new HttpRequest("site.com"))
     res = await request.GetAsync("/rss/posts");
     Console.WriteLine("Connection2: " + res.ConnectionTime + "ms");
 }
-</pre>
+```
 
 # Headers/Cookie/Other
-<pre>
+```csharp
 using (var request = new HttpRequest("site.com"))
 {
     request.Cookies = new CookiesCore()
@@ -230,10 +230,10 @@ using (var request = new HttpRequest("site.com"))
     // if async
     await request.GetAsync("/");
 }
-</pre>
+```
 
 # Proxies
-<pre>
+```csharp
 // initializes a proxy client and parses the proxy string to use it
 var proxyClient = HttpProxyClient.Parse("127.0.0.1:8080");
 
@@ -241,9 +241,9 @@ var proxyClient = HttpProxyClient.Parse("127.0.0.1:8080");
 var tcpClient = proxyClient.CreateConnection("site.com", 80);
 // or asynchronously
 var tcpClient = proxyClient.CreateConnectionAsync("site.com", 80);
-</pre>
+```
 ### HttpRequest Proxy support
-<pre>
+```csharp
 using (HttpRequest request = new HttpRequest("site.com"))
 {
     // case if the proxy is http proxy
@@ -261,11 +261,11 @@ using (HttpRequest request = new HttpRequest("site.com"))
     // any type of request can be used
     var response = request.Get("/");
 }
-</pre>
+```
 > Will be adding synchronized ProxyClients, until then this will stay here.
 
 # Handling Exceptions
-<pre>
+```csharp
 try
 {
     using (var request = new HttpRequest("site.com"))
@@ -303,4 +303,4 @@ catch (HttpException ex)
             break;
     }
 }
-</pre> 
+``` 
