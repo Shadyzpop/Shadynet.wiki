@@ -15,8 +15,9 @@ they all run in a parallel thread to do an action accordingly
 we will be going through them in the examples down.   
 
 # "Run" Threading
-Run method can hold multiple threads to invoke an action of anytype that doesnt hold a parameter to it  
-<pre>
+Run method can hold multiple threads to invoke an action of anytype that doesnt hold a parameter to it   
+
+```csharp
 // initialize new instance of the multithreading class, which also takes how much threads you want to run. 
 // the threads can only be integers, 5 threads for this example 
 using (MultiThreading threads = new MultiThreading(5))
@@ -33,7 +34,7 @@ using (MultiThreading threads = new MultiThreading(5))
        Console.WriteLine(i);
      });
 }
-</pre>
+```
 which will output this in the console
 <pre>
 1
@@ -45,20 +46,20 @@ which will output this in the console
 
 ### Or we can use any void/action that takes parameters
 we'll make a dummy void here
-<pre>
+```csharp
 public void dummy(string str)
 {
     Console.WriteLine(str);
 }
-</pre>
+```
 then we can invoke it with the parameter
-<pre>
+```csharp
 using (MultiThreading threads = new MultiThreading(5))
 {
    string dummystring = "Hello Thread";
    threads.Run(() => dummy(dummystring));
 }
-</pre>
+```
 which will output
 <pre>
 Hello Thread
@@ -70,19 +71,19 @@ Hello Thread
 
 ### and lastly we can use an action that doesnt take parameters  
 Dummy action void
-<pre>
+```csharp
 public static void dummyaction()
 {
    Console.WriteLine("Hello Thread");
 }
-</pre>
+```
 Then we invoke it normally
-<pre>
+```csharp
 using (MultiThreading threads = new MultiThreading(5))
 {
    threads.Run(dummyaction);
 }
-</pre>
+```
 this will output
 <pre>
 Hello Thread
@@ -97,7 +98,7 @@ The "RunFor" method can be used for loop and such where you pass it 2 integer pa
 The same goes for the usage as in the "Run" method
 
 ### Usage example
-<pre>
+```csharp
 List<string> dummylist = new List<string>();
 using (MultiThreading threads = new MultiThreading(dummylist.Count))
 {
@@ -105,7 +106,7 @@ using (MultiThreading threads = new MultiThreading(dummylist.Count))
          Console.WriteLine(i);
    });
 }
-</pre>
+```
 lets say that dummylist's count = 5 the output would be
 <pre>
 0     or     1 
@@ -119,20 +120,20 @@ lets say that dummylist's count = 5 the output would be
 "RunForEach" takes a list of object and an action that takes the same type of an object as a parameter, invoke method is the same the 2 threading methods above.
 ### Usage Example
 Dummy action that takes an object parameter
-<pre>
-private static void dummyaction(int obj)
+```csharp
+private static void dummyaction(object obj)
 {
    Console.WriteLine(obj);
 } 
-</pre>
+```
 we can set the parameter type depending on what the "RunForEach" object type.
-<pre>
+```csharp
 List<int> dummylist = new List<int>();
 using (MultiThreading threads = new MultiThreading(5))
 {
    threads.RunForEach<int>(dummylist,dummyaction);
 }
-</pre>
+```
 this will run 5 continues threads in which each thread takes 1 object from the list and pass it as a parameter to the     dummyaction until the method reaches the end of the list to stop, the infinite repeat will keep passing objects from the      list as a parameter on the dummyaction until the infinite repeat stopped.      
   
 > note: in this case we used a list, but arrays and object collection can also be used.
