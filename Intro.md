@@ -5,9 +5,12 @@ If you are a developer and you got your own ideas on how to expand the project, 
 At first we need to get the binary for it, you can get it by either:
 * Compiling the project yourself.
 * Get the release binary from the [Release](https://github.com/Shadyzpop/Shadynet/releases) page.
+* NuGet with:
 
-> Will be adding the project to Nuget package in the future, until then this will be here.
+> PM> Install-Package Shadynet       
 
+***
+ 
 Going into making something with it we need to reference the namespaces of the project, and these namespaces are:
 * Shadynet
 * Shadynet.Http
