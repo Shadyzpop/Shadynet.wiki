@@ -1,7 +1,7 @@
 This maybe useless in some cases but it comes pretty handy in some too where we want to make multiple requests to a certain site/server.
 
 ## Examples   
-> examples here will be simple, the usage of this is limited to what you want it to do and is powerful threading system,     
+> examples here will be simple, the usage of this is limited to what you want it to do,      
 the "Threading" class contains alot of methods to work with threading and here are few examples.    
 
 
@@ -15,7 +15,7 @@ they all run in a parallel thread to do an action accordingly
 we will be going through them in the examples down.   
 
 # "Run" Threading
-Run method can hold multiple threads to invoke an action of anytype that doesnt hold   
+Run method can hold multiple threads to invoke an action of anytype that doesnt hold a parameter to it  
 <pre>
 // initialize new instance of the multithreading class, which also takes how much threads you want to run. 
 // the threads can only be integers, 5 threads for this example 
@@ -43,7 +43,7 @@ which will output this in the console
 5
 </pre>
 
-### Or we can use an void that takes parameters
+### Or we can use any void/action that takes parameters
 we'll make a dummy void here
 <pre>
 public void dummy(string str)
