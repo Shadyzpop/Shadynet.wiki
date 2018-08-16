@@ -109,11 +109,11 @@ using (MultiThreading threads = new MultiThreading(dummylist.Count))
 ```
 lets say that dummylist's count = 5 the output would be
 <pre>
-0     or     1 
-1            2
-2            0
-3            4
-4            3
+0     
+1           
+2           
+3           
+4         
 </pre>
 
 # "RunForEach<>" Threading
